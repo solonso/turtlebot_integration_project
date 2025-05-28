@@ -1,0 +1,8 @@
+<launch>
+
+    <include file="$(find hands_on_planning_project)/launch/octomap.launch"/>
+
+    <node pkg="hands_on_planning_project" type="explore_tree_node" name="explore_tree_node" output="screen">
+
+    <node pkg="rviz" type="rviz" name="rviz" args="/home/mfa/Desktop/our_fantastic_turtlebot.rviz"/>
+</launch>

@@ -1,0 +1,3 @@
+PathPoint[] path  # List of waypoints
+---
+bool is_valid  # True if path is valid, False otherwise

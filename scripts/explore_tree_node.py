@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+
+import rospy
+import rospkg
+import py_trees
+import time
+import py_trees.blackboard as bb
+from behaviors import Explore, FindNBV, PlanPath, FollowPath
+from planners import CheckPathService
+
+class RetryUntilSuccess(py_trees.decorators.Decorator):
+    def __init__(self, child, name="RetryUntilSuccess"):
+        super(RetryUntilSuccess, self).__init__(child=child, name=name)
+
+    def update(self):
+        child_status = self.decorated.status
+
+        if child_status == py_trees.common.Status.SUCCESS:
+            return py_trees.common.Status.SUCCESS
+        elif child_status == py_trees.common.Status.FAILURE:
+            # If failure, reset the child and retry
+            self.decorated.stop(py_trees.common.Status.INVALID)
+            return py_trees.common.Status.RUNNING
+        else:
+            # If running, continue running without stopping/resetting
+            return py_trees.common.Status.RUNNING
+
+if __name__ == "__main__":
+
+    py_trees.logging.level = py_trees.logging.Level.DEBUG
+    rospy.init_node("behavior_trees")
+    # root = py_trees.composites.Sequence("RootSequence", memory=True)
+
+    # Set up the blackboard
+    blackboard = bb.Client(name="blackboard")
+    blackboard.register_key("goals", access=py_trees.common.Access.WRITE)
+    blackboard.set("goals", [])
+
+
+    scan = Explore("Scan")
+    find_nbv = FindNBV("FindNBV")
+    plan = PlanPath("PlanPath", blackboard)
+    follow = FollowPath("FollowPath")
+
+    # Sequence of FindNBV -> PlanPath
+    nbv_and_plan = py_trees.composites.Sequence("FindNBV+PlanPath", memory=True)
+    nbv_and_plan.add_children([find_nbv, plan])
+
+    # Retry until PlanPath succeeds
+    retry_nbv_and_plan = RetryUntilSuccess(nbv_and_plan, name="RetryUntilPlanSuccess")
+
+    # Full explore sequence: Scan -> Retry(FindNBV+PlanPath) -> FollowPath
+    explore = py_trees.composites.Sequence("Explore", memory=True)
+    explore.add_children([scan, 
+                          retry_nbv_and_plan, 
+                          follow
+                          ])
+
+    # Optionally repeat whole explore loop
+    repeat_explore = py_trees.decorators.Repeat(
+        name="Loop",
+        num_success=20,
+        child=explore
+    )
+
+    # Root
+    root = py_trees.composites.Sequence("Root", memory=True)
+    root.add_child(repeat_explore)
+
+    # Create and setup the behavior tree.
+    behavior_tree = py_trees.trees.BehaviourTree(root=root)
+    behavior_tree.setup(timeout=15)
+    
+    # Optionally, save the tree as an image.
+    rospack = rospkg.RosPack()
+    filepath = rospack.get_path("hands_on_planning_project")
+    py_trees.display.render_dot_tree(root=root, target_directory=filepath)
+    
+    # Tick the tree until completion.
+    try:
+        while not rospy.is_shutdown():
+            behavior_tree.tick()
+            if behavior_tree.root.status == py_trees.common.Status.SUCCESS:
+                rospy.loginfo("Behavior tree succeeded. Exiting.")
+                break
+            elif behavior_tree.root.status == py_trees.common.Status.FAILURE:
+                rospy.logwarn("Behavior tree failed. Exiting.")
+                break
+            elif behavior_tree.root.status == py_trees.common.Status.FAILURE:
+                rospy.logwarn("Behavior tree failed. Exiting.")
+                break
+            time.sleep(0.5)
+    except KeyboardInterrupt:
+        pass
