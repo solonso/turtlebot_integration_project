@@ -12,8 +12,8 @@
         <param name="queue_size" value="10"/>
     </node>
 
-    <node pkg="hands_on_planning_project" type="cloud_filter_node" name="cloud_filter_node" output="screen">
-        <rosparam file="$(find hands_on_planning_project)/config/pc_config.yaml" command="load" />
+    <node pkg="integration_project" type="new_cloud_filter_node" name="new_cloud_filter_node" output="screen">
+        <rosparam file="$(find integration_project)/config/pc_config.yaml" command="load" />
     </node>
     <node pkg="octomap_server" type="octomap_server_node" name="octomap">
         <remap from="/cloud_in" to="/filtered_cloud"/>    
