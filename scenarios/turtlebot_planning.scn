@@ -113,7 +113,7 @@
 		<world_transform rpy="0.0 0.0 ${pi/2.0}" xyz="6.95 1.0 -0.5"/>
 	</static>
 
-	<include file="$(find turtlebot_simulation)/scenarios/circuit_planning.scn"/>
+	<include file="$(find integration_project)/scenarios/circuit_planning.scn"/>
 
 	<static name="Box1" type="model">
 		<physical>

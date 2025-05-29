@@ -1,0 +1,27 @@
+digraph pastafarianism {
+ordering=out;
+graph [fontname="times-roman"];
+node [fontname="times-roman"];
+edge [fontname="times-roman"];
+Root [label="Ⓜ Root", shape=box, style=filled, fillcolor=orange, fontsize=9, fontcolor=black];
+Loop [label=Loop, shape=ellipse, style=filled, fillcolor=ghostwhite, fontsize=9, fontcolor=black];
+Root -> Loop;
+Explore [label="Ⓜ Explore", shape=box, style=filled, fillcolor=orange, fontsize=9, fontcolor=black];
+Loop -> Explore;
+RetryUntilSuccess [label=RetryUntilSuccess, shape=ellipse, style=filled, fillcolor=ghostwhite, fontsize=9, fontcolor=black];
+Explore -> RetryUntilSuccess;
+MoveArmToHomeStart [label=MoveArmToHomeStart, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+RetryUntilSuccess -> MoveArmToHomeStart;
+Scan [label=Scan, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+Explore -> Scan;
+RetryUntilPlanSuccess [label=RetryUntilPlanSuccess, shape=ellipse, style=filled, fillcolor=ghostwhite, fontsize=9, fontcolor=black];
+Explore -> RetryUntilPlanSuccess;
+"FindNBV+PlanPath" [label="Ⓜ FindNBV+PlanPath", shape=box, style=filled, fillcolor=orange, fontsize=9, fontcolor=black];
+RetryUntilPlanSuccess -> "FindNBV+PlanPath";
+FindNBV [label=FindNBV, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+"FindNBV+PlanPath" -> FindNBV;
+PlanPath [label=PlanPath, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+"FindNBV+PlanPath" -> PlanPath;
+FollowPath [label=FollowPath, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+Explore -> FollowPath;
+}

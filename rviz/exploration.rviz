@@ -363,7 +363,6 @@ Visualization Manager:
       Unreliable: false
       Value: false
       Visibility:
-        "": true
         BASE_FOOTPRINT: true
         CAM DEPTH OPTICAL: true
         CANDIDATES: true
@@ -372,6 +371,7 @@ Visualization Manager:
         FILTERED PC: true
         Grid: true
         LOCAL GOAL PPA: true
+        Marker: true
         MarkerArray: true
         NBV_POSE: true
         ODOM: true
@@ -399,7 +399,6 @@ Visualization Manager:
       Unreliable: false
       Value: false
       Visibility:
-        "": true
         BASE_FOOTPRINT: true
         CAM DEPTH OPTICAL: true
         CANDIDATES: true
@@ -407,6 +406,7 @@ Visualization Manager:
         FILTERED PC: true
         Grid: true
         LOCAL GOAL PPA: true
+        Marker: true
         MarkerArray: true
         NBV_POSE: true
         ODOM: true
@@ -469,7 +469,7 @@ Visualization Manager:
       Marker Topic: /visualizer/nbv_candidates
       Name: CANDIDATES
       Namespaces:
-        {}
+        candidates: true
       Queue Size: 100
       Value: true
     - Class: rviz/MarkerArray
@@ -576,7 +576,7 @@ Visualization Manager:
       Marker Topic: /turtlebot/rrt_tree
       Name: MarkerArray
       Namespaces:
-        {}
+        rrt_tree: true
       Queue Size: 100
       Value: true
     - Class: octomap_rviz_plugin/OccupancyGrid
@@ -616,22 +616,6 @@ Visualization Manager:
         link_2: true
       Queue Size: 100
       Value: true
-    - Alpha: 1
-      Axes Length: 1
-      Axes Radius: 0.10000000149011612
-      Class: rviz/Pose
-      Color: 255; 25; 0
-      Enabled: true
-      Head Length: 0.30000001192092896
-      Head Radius: 0.10000000149011612
-      Name: Pose
-      Queue Size: 10
-      Shaft Length: 1
-      Shaft Radius: 0.05000000074505806
-      Shape: Arrow
-      Topic: /pose_EE
-      Unreliable: false
-      Value: true
     - Class: rviz/Marker
       Enabled: true
       Marker Topic: /path_marker
@@ -668,7 +652,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 1.4697325229644775
+      Distance: 5.7508039474487305
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -676,17 +660,17 @@ Visualization Manager:
         Value: false
       Field of View: 0.7853981852531433
       Focal Point:
-        X: 3.3538832664489746
-        Y: -1.129175066947937
-        Z: -0.350324809551239
+        X: 3.3569881916046143
+        Y: -0.5674473643302917
+        Z: -0.3508864939212799
       Focal Shape Fixed Size: false
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: true
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.4297991693019867
+      Pitch: 1.3547965288162231
       Target Frame: <Fixed Frame>
-      Yaw: 3.62632417678833
+      Yaw: 1.4213237762451172
     Saved: ~
 Window Geometry:
   Depth:
