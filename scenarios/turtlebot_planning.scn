@@ -62,11 +62,14 @@
 		<look name="yellow" rgb="1.0 0.9 0.0" roughness="0.05"/>
 		<look name="purple" rgb="0.69 0.1 0.69" roughness="0.05"/>
 		<look name="gold" rgb="0.788 0.694 0.047" roughness="0.05"/>
-		<look name="grid" gray="1.0" roughness="1.0" texture="textures/grid.png" />
-		<look name="aruco_box" gray="1.0" roughness="0.5" texture="textures/aruco_box.png"/>
-
 	</looks>
-	 
+
+	<static name="Ground" type="plane">
+		<material name="Rock"/>
+		<look name="grid" uv_scale="1.0"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+	</static>
+	
 	<dynamic name="Box" type="model">
 		<physical>
 			<mesh filename="$(find turtlebot_simulation)/resources/meshes/aruco_box.obj" scale="1.0"/>
@@ -79,14 +82,8 @@
 		<material name="Plastic"/>
 		<mass value="0.1"/>
 		<look name="aruco_box"/>
-		<world_transform rpy="0.0 0.0 0.0" xyz="3.0 0.0 0.0"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="2.0 0.0 0.0"/>
 	</dynamic>
-
-	<static name="Ground" type="plane">
-		<material name="Rock"/>
-		<look name="grid" uv_scale="1.0"/>
-		<world_transform rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
-	</static>
 
 	<static name="Wall1" type="box">
 		<dimensions xyz="8.0 0.1 1.0"/>
@@ -316,19 +313,19 @@
 		<ros_service topic="attach/blueball"/>
 	</glue>
 
-	<!-- <include file="$(find turtlebot_simulation)/scenarios/turtlebot_featherstone.scn">
+	<include file="$(find turtlebot_simulation)/scenarios/turtlebot_featherstone.scn">
 		<arg name="robot_name" value="$(param robot_name)"/>
 		<arg name="start_position" value="3.0 -0.78 -0.2"/>
-		<arg name="start_yaw" value="${pi/2.0}"/>
+		<arg name="start_yaw" value="${0}"/>
 		<arg name="arm_yaw" value="${-pi/2}"/>
 		<arg name="arm_x" value="0.0507"/>
 		<arg name="arm_y" value="0.0"/>
 		<arg name="arm_z" value="0.0"/>
-	</include> -->
+	</include>
 
-	<include file="$(find turtlebot_simulation)/scenarios/kobuki.scn">
+	<!-- <include file="$(find turtlebot_simulation)/scenarios/kobuki.scn">
 		<arg name="robot_name" value="$(param robot_name)"/>
 		<arg name="start_position" value="3.0 -0.78 -0.2"/>
 		<arg name="start_yaw" value="${pi/2.0}"/>
-	</include>
+	</include> -->
 </scenario>
