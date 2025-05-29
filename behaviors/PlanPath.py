@@ -24,7 +24,7 @@ class PlanPath(py_trees.behaviour.Behaviour):
         self.blackboard = blackboard
         self.goal=PoseStamped()
         # planner class object
-        self.odom_sub = rospy.Subscriber('/turtlebot/odom_ground_truth', Odometry, self.odom_callback)
+        self.odom_sub = rospy.Subscriber('/turtlebot/kobuki/odom_ground_truth', Odometry, self.odom_callback)
         self.current_pos = None
 
         ####
@@ -133,12 +133,12 @@ class Planner:
         # initialize planner params
         self.path=Path()
         self.robo_radius =robo_radius
-        self.path.header.frame_id="world_ned"
+        self.path.header.frame_id="odom"
         self.blackboard=blackboard
         self.waypoints=[] 
         self.current_pos = None 
-        self.online_planner = OnlinePlanner(gridmap_topic='/projected_map',odom_topic='/turtlebot/odom_ground_truth', cmd_vel_topic='/turtlebot/kobuki/commands/velocity', dominion=np.array([-10.0, 10.0, -10.0, 10.0]), robo_radius=self.robo_radius)
-        self.odom_sub = rospy.Subscriber('/turtlebot/odom_ground_truth', Odometry, self.odom_callback)
+        self.online_planner = OnlinePlanner(gridmap_topic='/projected_map',odom_topic='/turtlebot/kobuki/odom_ground_truth', cmd_vel_topic='/turtlebot/kobuki/commands/velocity', dominion=np.array([-10.0, 10.0, -10.0, 10.0]), robo_radius=self.robo_radius)
+        self.odom_sub = rospy.Subscriber('/turtlebot/kobuki/odom_ground_truth', Odometry, self.odom_callback)
         # self.move_goal_sub = rospy.Subscriber("/move_base_simple/goal", PoseStamped, self.get_goal) 
         
     def odom_callback(self, data: Odometry):

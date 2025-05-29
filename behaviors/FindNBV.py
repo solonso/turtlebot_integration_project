@@ -35,12 +35,12 @@ class FindNBV(py_trees.behaviour.Behaviour):
         # self.bridge_pub = rospy.Publisher("/bridge_activation", Bool, queue_size=1, latch=True)
         self.goal_pub = rospy.Publisher("/next_best_view_goal", PoseStamped, queue_size=1) # TODO
         self.grid_map_sub = rospy.Subscriber("/projected_map", OccupancyGrid, self._cbk_grid_map)
-        self.odom_sub = rospy.Subscriber("/turtlebot/odom_ground_truth", Odometry, self._cbk_odom)
+        self.odom_sub = rospy.Subscriber("/turtlebot/kobuki/odom_ground_truth", Odometry, self._cbk_odom)
          
         # one shared online–RRT instance
         self.planner = OnlinePlanner(
            gridmap_topic='/projected_map',
-           odom_topic='/turtlebot/odom_ground_truth',
+           odom_topic='/turtlebot/kobuki/odom_ground_truth',
            cmd_vel_topic='/turtlebot/kobuki/commands/velocity',
            dominion=np.array([-10.0, 10.0, -10.0, 10.0]),
            robo_radius=0.22

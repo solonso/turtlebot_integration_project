@@ -27,7 +27,7 @@ class Explore(py_trees.behaviour.Behaviour):
         self.projected_scan =  rospy.Publisher('/projected_scan', OccupancyGrid, queue_size=1)
         self.last_projected_scan = None
 
-        self.odom_sub = rospy.Subscriber('/turtlebot/odom_ground_truth', Odometry, self._cb_odom, queue_size=1)
+        self.odom_sub = rospy.Subscriber('/turtlebot/kobuki/odom_ground_truth', Odometry, self._cb_odom, queue_size=1)
         self.current_pose = None
 
     def setup(self):
