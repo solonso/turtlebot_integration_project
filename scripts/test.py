@@ -93,7 +93,7 @@ def publish_test_path():
     path_pub = rospy.Publisher("/planned_path", Path, queue_size=1)
 
     rate = rospy.Rate(1)  # 1 Hz
-    frame_id = "world_ned"  # Assicurati che corrisponda a tf frame usato in RViz
+    frame_id = "odom"  # Assicurati che corrisponda a tf frame usato in RViz
 
     while not rospy.is_shutdown():
         path = Path()

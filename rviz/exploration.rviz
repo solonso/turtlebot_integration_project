@@ -8,7 +8,6 @@ Panels:
         - /Odometry1/Covariance1/Position1
         - /RGB1/Visibility1
         - /Depth1/Visibility1
-        - /OccupancyGrid1
       Splitter Ratio: 0.6470588445663452
     Tree Height: 521
   - Class: rviz/Selection
@@ -364,10 +363,12 @@ Visualization Manager:
       Unreliable: false
       Value: false
       Visibility:
+        "": true
         BASE_FOOTPRINT: true
         CAM DEPTH OPTICAL: true
         CANDIDATES: true
         Depth: true
+        Effort: true
         FILTERED PC: true
         Grid: true
         LOCAL GOAL PPA: true
@@ -398,9 +399,11 @@ Visualization Manager:
       Unreliable: false
       Value: false
       Visibility:
+        "": true
         BASE_FOOTPRINT: true
         CAM DEPTH OPTICAL: true
         CANDIDATES: true
+        Effort: true
         FILTERED PC: true
         Grid: true
         LOCAL GOAL PPA: true
@@ -588,6 +591,55 @@ Visualization Manager:
       Voxel Alpha: 1
       Voxel Coloring: Z-Axis
       Voxel Rendering: Occupied Voxels
+    - Alpha: 1
+      Class: rviz/Effort
+      Enabled: false
+      History Length: 1
+      Joints:
+        {}
+      Name: Effort
+      Queue Size: 10
+      Robot Description: robot_description
+      Scale: 1
+      TF Prefix: ""
+      Topic: /turtlebot/joint_states
+      Unreliable: false
+      Value: false
+      Width: 0.019999999552965164
+    - Class: rviz/MarkerArray
+      Enabled: true
+      Marker Topic: /visualization_marker_array
+      Name: MarkerArray
+      Namespaces:
+        link_0: true
+        link_1: true
+        link_2: true
+      Queue Size: 100
+      Value: true
+    - Alpha: 1
+      Axes Length: 1
+      Axes Radius: 0.10000000149011612
+      Class: rviz/Pose
+      Color: 255; 25; 0
+      Enabled: true
+      Head Length: 0.30000001192092896
+      Head Radius: 0.10000000149011612
+      Name: Pose
+      Queue Size: 10
+      Shaft Length: 1
+      Shaft Radius: 0.05000000074505806
+      Shape: Arrow
+      Topic: /pose_EE
+      Unreliable: false
+      Value: true
+    - Class: rviz/Marker
+      Enabled: true
+      Marker Topic: /path_marker
+      Name: Marker
+      Namespaces:
+        {}
+      Queue Size: 100
+      Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
@@ -616,7 +668,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 9.807594299316406
+      Distance: 1.4697325229644775
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -624,17 +676,17 @@ Visualization Manager:
         Value: false
       Field of View: 0.7853981852531433
       Focal Point:
-        X: 2.990952491760254
-        Y: 0.7982513904571533
-        Z: -1.4052469730377197
+        X: 3.3538832664489746
+        Y: -1.129175066947937
+        Z: -0.350324809551239
       Focal Shape Fixed Size: false
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: true
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 1.0147969722747803
+      Pitch: 0.4297991693019867
       Target Frame: <Fixed Frame>
-      Yaw: 1.59813392162323
+      Yaw: 3.62632417678833
     Saved: ~
 Window Geometry:
   Depth:

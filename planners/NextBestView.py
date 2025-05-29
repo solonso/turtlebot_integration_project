@@ -405,7 +405,7 @@ def compute_NBV(map_msg: OccupancyGrid,
 
     ###### TODO: REMOVE #######################################################
     visible_marker = Marker()
-    visible_marker.header.frame_id = "world_ned"
+    visible_marker.header.frame_id = "odom"
     visible_marker.header.stamp = rospy.Time.now()
     visible_marker.ns = "visible_area"
     visible_marker.id = 0

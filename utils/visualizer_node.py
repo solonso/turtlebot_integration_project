@@ -24,7 +24,7 @@ class Visualizer:
             return
 
         marker = Marker()
-        marker.header.frame_id = "world_ned"
+        marker.header.frame_id = "odom"
         marker.header.stamp = rospy.Time.now()
         marker.ns = "pure_pursuit_line"
         marker.id = 0

@@ -4,9 +4,16 @@ import rospy
 import rospkg
 import py_trees
 import time
+import numpy as np
 import py_trees.blackboard as bb
 from behaviors import Explore, FindNBV, PlanPath, FollowPath
-from planners import CheckPathService
+from behaviors.Aruco import ArucoDetector
+from behaviors.MoveArm import MoveArm
+from behaviors.MoveToBack import MoveToBack
+from behaviors.MoveBase import MoveBase
+from behaviors.MoveToHome import MoveToHome 
+
+# from planners import CheckPathService
 
 class RetryUntilSuccess(py_trees.decorators.Decorator):
     def __init__(self, child, name="RetryUntilSuccess"):
@@ -36,13 +43,28 @@ if __name__ == "__main__":
     blackboard.register_key("goals", access=py_trees.common.Access.WRITE)
     blackboard.set("goals", [])
 
-
+    ############################PLAN########################
     scan = Explore("Scan")
     find_nbv = FindNBV("FindNBV")
     plan = PlanPath("PlanPath", blackboard)
     follow = FollowPath("FollowPath")
+    ############################INTERVENTION#################
+    home = MoveToHome("MoveArmToHomeStart", goals=[np.array([0.17, 0.004, -0.22])])
+    moveToBack1 = MoveToBack("RetreatWithObject", pos=-0.3272562135696976)
 
-    # Sequence of FindNBV -> PlanPath
+    retry_home = RetryUntilSuccess(child=home)
+    retry_moveBack1 = RetryUntilSuccess(child=moveToBack1)
+
+    
+    
+    #########################################################
+    # root = py_trees.composites.Sequence("Root", memory=True)
+    # root.add_children([
+    #     retry_home,
+    #     # retry_moveBack1
+    # ])
+    
+    # # Sequence of FindNBV -> PlanPath
     nbv_and_plan = py_trees.composites.Sequence("FindNBV+PlanPath", memory=True)
     nbv_and_plan.add_children([find_nbv, plan])
 
@@ -51,7 +73,8 @@ if __name__ == "__main__":
 
     # Full explore sequence: Scan -> Retry(FindNBV+PlanPath) -> FollowPath
     explore = py_trees.composites.Sequence("Explore", memory=True)
-    explore.add_children([scan, 
+    explore.add_children([retry_home,
+                          scan, 
                           retry_nbv_and_plan, 
                           follow
                           ])
