@@ -14,8 +14,11 @@ from nav_msgs.msg import Path
 class FindNBV(py_trees.behaviour.Behaviour):
     def __init__(self, name, nb_samples=100):
         super(FindNBV, self).__init__(name)
-        self.blackboard = self.attach_blackboard_client(name=self.name)
-        self.blackboard.register_key("goals", access=py_trees.common.Access.WRITE)
+        self.blackboard = py_trees.blackboard.Client(name=self.name)
+        self.blackboard.register_key("goals", access=py_trees.common.Access.WRITE) 
+        self.blackboard.register_key("aruco_goal", access=py_trees.common.Access.READ)
+        self.blackboard.register_key("aruco_goal", access=py_trees.common.Access.WRITE)
+
         self.goal_pub = None
         # self.bridge_pub = None
         self.map = None
@@ -57,6 +60,13 @@ class FindNBV(py_trees.behaviour.Behaviour):
         # self.bridge_pub.publish(Bool(True))
         # rospy.sleep(2)
         # rospy.wait_for_message("/projected_map", OccupancyGrid)
+        if self.blackboard.get("aruco_goal") is not None:
+            x,y,z = self.blackboard.get("aruco_goal")
+            self.blackboard.set("goals", [[x, y-0.2,0]])  
+            self.blackboard.set("aruco_goal", None) 
+            rospy.logwarn(f"{self.name}: Aruco goal found. Skippinf FindNBV...")
+            return py_trees.common.Status.SUCCESS
+        
         if self.map is None or self.current_pose is None:
             rospy.logwarn(f"{self.name}: Map or pose not ready.")
             return py_trees.common.Status.RUNNING

@@ -44,12 +44,9 @@ class ArucoDetector(py_trees.behaviour.Behaviour):
         ], dtype=np.float32)
 
         # Blackboard
-        self.blackboard = py_trees.blackboard.Client(name="ArucoBlackboard", namespace=None)
+        self.blackboard = py_trees.blackboard.Client(name="blackboard", namespace=None)
         self.blackboard.register_key("aruco_goal", access=py_trees.common.Access.WRITE)
-        self.blackboard.register_key("start_pos", access=py_trees.common.Access.READ)
-        self.blackboard.register_key("pick_goal", access=py_trees.common.Access.WRITE)
-        self.blackboard.register_key("base_goal", access=py_trees.common.Access.WRITE)
-
+        
     def image_callback(self, msg):
         try:
             self.image = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')

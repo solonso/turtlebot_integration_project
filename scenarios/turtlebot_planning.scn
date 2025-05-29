@@ -82,7 +82,7 @@
 		<material name="Plastic"/>
 		<mass value="0.1"/>
 		<look name="aruco_box"/>
-		<world_transform rpy="0.0 0.0 0.0" xyz="2.0 0.0 0.0"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="3.0 1.0 0.0"/>
 	</dynamic>
 
 	<static name="Wall1" type="box">

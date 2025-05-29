@@ -41,8 +41,10 @@ if __name__ == "__main__":
     # Set up the blackboard
     blackboard = bb.Client(name="blackboard")
     blackboard.register_key("goals", access=py_trees.common.Access.WRITE)
+    blackboard.register_key("aruco_goal", access=py_trees.common.Access.WRITE)
     blackboard.set("goals", [])
-
+    blackboard.set("aruco_goal", [])
+    
     ############################PLAN########################
     scan = Explore("Scan")
     find_nbv = FindNBV("FindNBV")
@@ -54,7 +56,7 @@ if __name__ == "__main__":
 
     retry_home = RetryUntilSuccess(child=home)
     retry_moveBack1 = RetryUntilSuccess(child=moveToBack1)
-
+    aruco = ArucoDetector("ArucoDetector")
     
     
     #########################################################
@@ -73,8 +75,17 @@ if __name__ == "__main__":
 
     # Full explore sequence: Scan -> Retry(FindNBV+PlanPath) -> FollowPath
     explore = py_trees.composites.Sequence("Explore", memory=True)
-    explore.add_children([retry_home,
-                          scan, 
+    scan_n_detect = py_trees.composites.Parallel(
+                        name="scan_n_detect",
+                        policy=py_trees.common.ParallelPolicy.SuccessOnSelected(children=[scan])
+                    )
+
+
+    scan_n_detect.add_children([scan,aruco])
+
+    explore.add_children([
+                          retry_home,
+                          scan_n_detect, 
                           retry_nbv_and_plan, 
                           follow
                           ])
