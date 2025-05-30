@@ -7,7 +7,7 @@
     <link name="${prefix}/base_link">
       <visual>
         <geometry>
-          <mesh filename="package://hands_on_planning_project/resources/meshes/main_body.dae" />
+          <mesh filename="package://integration_project/resources/meshes/main_body.dae" />
         </geometry>
         <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
       </visual>
@@ -16,7 +16,7 @@
     <link name="${prefix}/wheel_left_link">
       <visual>
         <geometry>
-          <mesh filename="package://hands_on_planning_project/resources/meshes/wheel.dae" />
+          <mesh filename="package://integration_project/resources/meshes/wheel.dae" />
         </geometry>
         <origin xyz="0 0 0" rpy="1.5708 0 0" />
       </visual>
@@ -25,7 +25,7 @@
     <link name="${prefix}/wheel_right_link">
       <visual>
         <geometry>
-          <mesh filename="package://hands_on_planning_project/resources/meshes/wheel.dae" />
+          <mesh filename="package://integration_project/resources/meshes/wheel.dae" />
         </geometry>
         <origin xyz="0 0 0" rpy="1.5708 0 0" />
       </visual>
@@ -34,7 +34,7 @@
     <link name="${prefix}/plates_link">
       <visual>
         <geometry>
-          <mesh filename="package://hands_on_planning_project/resources/meshes/plates.dae" />
+          <mesh filename="package://integration_project/resources/meshes/plates.dae" />
         </geometry>
         <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
       </visual>
@@ -103,7 +103,7 @@
     <link name="${prefix}/rplidar">
       <visual>
         <geometry>
-          <mesh filename="package://hands_on_planning_project/resources/meshes/rplidar.dae" />
+          <mesh filename="package://integration_project/resources/meshes/rplidar.dae" />
         </geometry>
         <origin xyz="0 0 0" rpy="0 0 0" />
       </visual>

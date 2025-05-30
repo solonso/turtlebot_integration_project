@@ -12,8 +12,12 @@ RetryUntilSuccess [label=RetryUntilSuccess, shape=ellipse, style=filled, fillcol
 Explore -> RetryUntilSuccess;
 MoveArmToHomeStart [label=MoveArmToHomeStart, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
 RetryUntilSuccess -> MoveArmToHomeStart;
+scan_n_detect [label="⚡ scan_n_detect\nSuccessOnSelected(0)", shape=parallelogram, style=filled, fillcolor=gold, fontsize=9, fontcolor=black];
+Explore -> scan_n_detect;
 Scan [label=Scan, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
-Explore -> Scan;
+scan_n_detect -> Scan;
+ArucoDetector [label=ArucoDetector, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+scan_n_detect -> ArucoDetector;
 RetryUntilPlanSuccess [label=RetryUntilPlanSuccess, shape=ellipse, style=filled, fillcolor=ghostwhite, fontsize=9, fontcolor=black];
 Explore -> RetryUntilPlanSuccess;
 "FindNBV+PlanPath" [label="Ⓜ FindNBV+PlanPath", shape=box, style=filled, fillcolor=orange, fontsize=9, fontcolor=black];

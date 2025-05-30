@@ -6,12 +6,15 @@ import py_trees
 import time
 import numpy as np
 import py_trees.blackboard as bb
-from behaviors import Explore, FindNBV, PlanPath, FollowPath
-from behaviors.Aruco import ArucoDetector
-from behaviors.MoveArm import MoveArm
-from behaviors.MoveToBack import MoveToBack
-from behaviors.MoveBase import MoveBase
-from behaviors.MoveToHome import MoveToHome 
+from behaviors.pp_Explore import Explore
+from behaviors.pp_FindNBV import FindNBV
+from behaviors.pp_PlanPath import PlanPath
+from behaviors.pp_FollowPath import FollowPath
+from behaviors.int_Aruco import ArucoDetector
+from behaviors.int_MoveArm import MoveArm
+from behaviors.int_MoveToBack import MoveToBack
+from behaviors.int_MoveBase import MoveBase
+from behaviors.int_MoveToHome import MoveToHome 
 
 # from planners import CheckPathService
 
@@ -107,7 +110,7 @@ if __name__ == "__main__":
     
     # Optionally, save the tree as an image.
     rospack = rospkg.RosPack()
-    filepath = rospack.get_path("hands_on_planning_project")
+    filepath = rospack.get_path("integration_project")
     py_trees.display.render_dot_tree(root=root, target_directory=filepath)
     
     # Tick the tree until completion.
