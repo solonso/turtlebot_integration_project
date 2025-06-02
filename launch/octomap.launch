@@ -9,7 +9,7 @@
         <remap from="image_rect" to="/turtlebot/kobuki/realsense/depth/image_depth"/>
         <remap from="points" to="/point_cloud"/>
         <param name="approximate_sync" value="true" />
-        <param name="queue_size" value="10"/>
+        <param name="queue_size" value="100"/>
     </node>
 
     <node pkg="integration_project" type="new_cloud_filter_node" name="new_cloud_filter_node" output="screen">
