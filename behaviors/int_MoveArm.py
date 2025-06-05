@@ -21,7 +21,7 @@ class MoveArm(py_trees.behaviour.Behaviour):
 
         self.phase = "approach"
 
-        self.blackboard = py_trees.blackboard.Client(name="blackboard")
+        self.blackboard = py_trees.blackboard.Client(name="MoveArmBB")
         self.blackboard.register_key(key=self.goal_key, access=py_trees.common.Access.READ)
 
     def initialise(self):

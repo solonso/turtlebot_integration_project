@@ -56,7 +56,7 @@ if __name__ == "__main__":
     blackboard.register_key("goal", access=py_trees.common.Access.READ)
     blackboard.set("goal", [])
     moveBase = MoveBase(name="MoveToArucoObject",damping=0.1,tolerance=0.05,weights=[100,100,10000,10000,10000,10000],use_baseOr=False)
-    moveArm = MoveArm("MoveArm")
+    moveArm = MoveArm("PickObject", suction_on=True, z_offset=0.1374864875238509, z_lift=-0.20, goal_key="aruco_goal")
     moveToBack1 = MoveToBack("RetreatWithObject", pos=-0.3272562135696976)
 
     ###################### EXPLORE SEQUENCE ######################

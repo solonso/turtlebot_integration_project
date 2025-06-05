@@ -12,6 +12,6 @@ ArucoDetector [label=ArucoDetector, shape=ellipse, style=filled, fillcolor=gray,
 Intervention -> ArucoDetector;
 MoveToArucoObject [label=MoveToArucoObject, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
 Intervention -> MoveToArucoObject;
-MoveArm [label=MoveArm, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
-Intervention -> MoveArm;
+PickObject [label=PickObject, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+Intervention -> PickObject;
 }
