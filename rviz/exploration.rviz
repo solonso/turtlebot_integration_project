@@ -5,6 +5,7 @@ Panels:
     Property Tree Widget:
       Expanded:
         - /Global Options1/Fixed Frame1
+        - /WORLD NED1
         - /Odometry1/Covariance1/Position1
         - /RGB1/Visibility1
         - /Depth1/Visibility1
@@ -41,7 +42,7 @@ Visualization Manager:
       Length: 1
       Name: WORLD NED
       Radius: 0.009999999776482582
-      Reference Frame: <Fixed Frame>
+      Reference Frame: world_ned
       Show Trail: false
       Value: true
     - Alpha: 1
@@ -614,6 +615,14 @@ Visualization Manager:
         {}
       Queue Size: 100
       Value: true
+    - Class: rviz/MarkerArray
+      Enabled: true
+      Marker Topic: /visualization_marker_array
+      Name: MarkerArray
+      Namespaces:
+        {}
+      Queue Size: 100
+      Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
@@ -650,17 +659,17 @@ Visualization Manager:
         Value: false
       Field of View: 0.7853981852531433
       Focal Point:
-        X: 2.5316920280456543
-        Y: -0.3292335271835327
-        Z: -0.7119663953781128
+        X: 3.036444664001465
+        Y: -1.0566073656082153
+        Z: -0.434722363948822
       Focal Shape Fixed Size: false
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: true
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.5247966647148132
+      Pitch: 0.579796552658081
       Target Frame: <Fixed Frame>
-      Yaw: 1.4213261604309082
+      Yaw: 1.5863261222839355
     Saved: ~
 Window Geometry:
   Depth:

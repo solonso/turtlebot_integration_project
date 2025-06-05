@@ -42,7 +42,9 @@ class Task:
     '''
     def getDesired(self):
         return self.sigma_d
-
+    
+    def setDesired(self, new_goal):
+        self._desired = new_goal
     '''
         Method returning the task Jacobian.
     '''

@@ -80,7 +80,7 @@ class MobileManipulator:
         for tf in [Tb_mb,T]: 
             transforms.append(transforms[-1]@tf)
 
-        # self.transforms = transforms
+        self.transforms = transforms
         return transforms
 
 
@@ -115,11 +115,6 @@ class MobileManipulator:
             [ 0 ]
         ])
 
-        # Jv = np.array([
-        #     [-sin1 * d, -d2 * cos1 * cos2,  -a2 * sin3 * cos1, 0],
-        #     [ cos1 * d, -d2 * sin1 * cos2, -a2 * sin3 * sin1, 0],
-        #     [           0,  d2 * sin2       , -a2 * cos3      , 0]
-        # ])
 
         Jv = np.array([
             [cos1 * d, -d2 * sin1 * cos2,  -a2 * sin3 * sin1, 0],
@@ -229,7 +224,7 @@ class MobileManipulator:
         return self.Jacobian()[:,-1]
 
     def getJointPos(self, joint):
-        return self.q[joint,0]
+        return self.q[joint, 0]
 
     def getDOF(self):
         return len(self.revolute)

@@ -1,0 +1,55 @@
+<launch>
+    <!-- Mode selector -->
+    <arg name="robot_mode" default="swiftpro"/>
+
+    <!-- Mode-specific topic arguments -->
+    <arg name="joint_state_topic" default="$(eval 'swiftpro/joint_states' if arg('robot_mode') != 'hoi' else 'turtlebot/joint_states')"/>
+    <arg name="velocity_command_topic" default="$(eval 'swiftpro/joint_velocity_controller/command' if arg('robot_mode') != 'hoi' else 'turtlebot/swiftpro/joint_velocity_controller/command')"/>
+    <arg name="joint_names" default="$(eval 'swiftpro/joint1,swiftpro/joint2,swiftpro/joint3,swiftpro/joint4' if arg('robot_mode') != 'hoi' else 'turtlebot/swiftpro/joint1,turtlebot/swiftpro/joint2,turtlebot/swiftpro/joint3,turtlebot/swiftpro/joint4')"/>
+    <arg name="base_frame" default="$(eval 'swiftpro/manipulator_base_link' if arg('robot_mode') != 'hoi' else 'turtlebot/swiftpro/manipulator_base_link')"/>
+
+    <!-- Include robot-specific launch -->
+    <include file="$(find integration_project)/launch/swiftpro_basic.launch" if="$(eval arg('robot_mode') != 'hoi')" />
+    <include file="$(find integration_project)/launch/int_turtlebot_basic.launch" if="$(eval arg('robot_mode') == 'hoi')" />
+
+    <!-- Resolved-Rate Node -->
+    <group if="$(eval arg('robot_mode') == 'resolvedrate')">
+        <node name="resolve_rate" pkg="integration_project" type="resolvedrate_test.py" output="screen"/>
+    </group>
+
+    
+
+    <!-- Task-Priority Node -->
+    <group if="$(eval arg('robot_mode') != 'resolvedrate')">
+        <!-- <node name="task_priority" pkg="integration_project" type="tp_manipulator.py" output="screen">
+            <param name="joint_state_topic" value="$(arg joint_state_topic)"/>
+            <param name="velocity_command_topic" value="$(arg velocity_command_topic)"/>
+            <param name="joint_names" value="$(arg joint_names)"/>
+        </node> -->
+
+        <!-- IMU node -->
+        <node name="imu_node" pkg="integration_project" type="imu_node.py" output="screen" />
+
+        <node name="rosbag_recorder"
+      pkg="rosbag"
+      type="record"
+      output="screen"
+      launch-prefix="bash -c 'sleep 5; exec $0 $@'"
+      args="-O /home/mfa/rosbags/tp_logs.bag \
+            /tp/task_errors \
+            /tp/joint_velocities \
+            /pose_EE \
+            /vis_goal_n_pose \
+            /turtlebot/kobuki/odom \
+            /tf /tf_static" />
+
+
+
+
+
+        <!-- Visualization Node -->
+        <node name="visualization" pkg="integration_project" type="visualize_node.py" output="screen">
+            <param name="base_frame" value="$(arg base_frame)"/>
+        </node>
+    </group>
+</launch>

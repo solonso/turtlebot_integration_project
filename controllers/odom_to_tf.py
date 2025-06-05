@@ -8,7 +8,7 @@ from nav_msgs.msg import Odometry
 def callback(msg):
     br = tf.TransformBroadcaster()
     br.sendTransform(
-        (msg.pose.pose.position.x, msg.pose.pose.position.y, msg.pose.pose.position.z),
+        (msg.pose.pose.position.x, msg.pose.pose.position.y, 0.0),
         (
             msg.pose.pose.orientation.x,
             msg.pose.pose.orientation.y,

@@ -46,6 +46,7 @@ class ArucoDetector(py_trees.behaviour.Behaviour):
         # Blackboard
         self.blackboard = py_trees.blackboard.Client(name="blackboard", namespace=None)
         self.blackboard.register_key("aruco_goal", access=py_trees.common.Access.WRITE)
+        self.blackboard.register_key("start_pos", access=py_trees.common.Access.READ)
         
     def image_callback(self, msg):
         try:
@@ -143,28 +144,28 @@ class ArucoDetector(py_trees.behaviour.Behaviour):
                         # # === GREEN SPHERE Marker (goal with Z offset) ===
                         
 
-                        # goal_marker = Marker()
-                        # goal_marker.header.frame_id = "odom"
-                        # goal_marker.header.stamp = rospy.Time.now()
-                        # goal_marker.ns = "pickgoal"
-                        # goal_marker.id = 1000 + int(ids[i][0])
-                        # goal_marker.type = Marker.SPHERE
-                        # goal_marker.action = Marker.ADD
-                        # goal_marker.pose.position.x = pick_goal[0]
-                        # goal_marker.pose.position.y = pick_goal[1]
-                        # goal_marker.pose.position.z = pick_goal[2]
-                        # goal_marker.pose.orientation.x = 0.0
-                        # goal_marker.pose.orientation.y = 0.0
-                        # goal_marker.pose.orientation.z = 0.0
-                        # goal_marker.pose.orientation.w = 1.0
-                        # goal_marker.scale.x = 0.02
-                        # goal_marker.scale.y = 0.02
-                        # goal_marker.scale.z = 0.02
-                        # goal_marker.color.r = 0.0
-                        # goal_marker.color.g = 1.0
-                        # goal_marker.color.b = 0.0
-                        # goal_marker.color.a = 1.0
-                        # self.marker_pub.publish(goal_marker)
+                        goal_marker = Marker()
+                        goal_marker.header.frame_id = "odom"
+                        goal_marker.header.stamp = rospy.Time.now()
+                        goal_marker.ns = "pickgoal"
+                        goal_marker.id = 1000 + int(ids[i][0])
+                        goal_marker.type = Marker.SPHERE
+                        goal_marker.action = Marker.ADD
+                        goal_marker.pose.position.x = pos[0]
+                        goal_marker.pose.position.y = pos[1]
+                        goal_marker.pose.position.z = pos[2]
+                        goal_marker.pose.orientation.x = 0.0
+                        goal_marker.pose.orientation.y = 0.0
+                        goal_marker.pose.orientation.z = 0.0
+                        goal_marker.pose.orientation.w = 1.0
+                        goal_marker.scale.x = 0.02
+                        goal_marker.scale.y = 0.02
+                        goal_marker.scale.z = 0.02
+                        goal_marker.color.r = 0.0
+                        goal_marker.color.g = 1.0
+                        goal_marker.color.b = 0.0
+                        goal_marker.color.a = 1.0
+                        self.marker_pub.publish(goal_marker)
 
                         # goal_marker = Marker()
                         # goal_marker.header.frame_id = "odom"

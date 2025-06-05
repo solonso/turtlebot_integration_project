@@ -1,0 +1,17 @@
+digraph pastafarianism {
+ordering=out;
+graph [fontname="times-roman"];
+node [fontname="times-roman"];
+edge [fontname="times-roman"];
+Intervention [label="Ⓜ Intervention", shape=box, style=filled, fillcolor=orange, fontsize=9, fontcolor=black];
+RetryHomeIntervention [label=RetryHomeIntervention, shape=ellipse, style=filled, fillcolor=ghostwhite, fontsize=9, fontcolor=black];
+Intervention -> RetryHomeIntervention;
+MoveHomeIntervention [label=MoveHomeIntervention, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+RetryHomeIntervention -> MoveHomeIntervention;
+ArucoDetector [label=ArucoDetector, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+Intervention -> ArucoDetector;
+MoveToArucoObject [label=MoveToArucoObject, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+Intervention -> MoveToArucoObject;
+MoveArm [label=MoveArm, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+Intervention -> MoveArm;
+}

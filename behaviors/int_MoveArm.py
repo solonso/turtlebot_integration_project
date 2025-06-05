@@ -2,9 +2,9 @@ import numpy as np
 import py_trees
 import rospy
 from std_srvs.srv import SetBool
-from tp_manipulator import TaskPriority
-from mobilemanipulator import MobileManipulator
-from subtasks import *
+from src.int_tp_manipulator import TaskPriority
+from src.int_mobilemanipulator import MobileManipulator
+from src.int_subtasks import *
 
 class MoveArm(py_trees.behaviour.Behaviour):
     def __init__(self, name, suction_on=True, z_offset=-0.1, z_lift=-0.03, goal_key="goal"):

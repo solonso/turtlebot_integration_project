@@ -3,9 +3,9 @@ import numpy as np
 import os
 import py_trees
 
-from tp_manipulator import TaskPriority
-from mobilemanipulator import MobileManipulator
-from subtasks import *
+from src.int_tp_manipulator import TaskPriority
+from src.int_mobilemanipulator import MobileManipulator
+from src.int_subtasks import *
 
 
 class MoveToHome(py_trees.behaviour.Behaviour):
