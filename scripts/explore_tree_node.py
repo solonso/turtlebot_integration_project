@@ -34,6 +34,20 @@ class RetryUntilSuccess(py_trees.decorators.Decorator):
         else:
             return py_trees.common.Status.RUNNING
 
+class WaitForDropGoal(py_trees.decorators.Decorator):
+    def __init__(self, child, name="WaitForDropGoal"):
+        super().__init__(name=name, child=child)
+        self.blackboard = py_trees.blackboard.Client(name="DropGoalChecker")
+        self.blackboard.register_key(key="drop_goal", access=py_trees.common.Access.READ)
+
+    def update(self):
+        goal = self.blackboard.drop_goal
+        if isinstance(goal, (list, np.ndarray)) and len(goal) == 3:
+            return self.decorated.status
+        else:
+            self.logger.warning(f"[WaitForDropGoal] drop_goal not ready: {goal}")
+            return py_trees.common.Status.FAILURE
+
 
 if __name__ == "__main__":
 
@@ -58,6 +72,8 @@ if __name__ == "__main__":
     moveBase = MoveBase(name="MoveToArucoObject",damping=0.1,tolerance=0.05,weights=[100,100,10000,10000,10000,10000],use_baseOr=False)
     moveArm = MoveArm("PickObject", suction_on=True, z_offset=0.1374864875238509, z_lift=-0.20, goal_key="aruco_goal")
     moveToBack1 = MoveToBack("RetreatWithObject", pos=-0.3272562135696976)
+    dropArm = MoveArm("DropObject", suction_on=False, z_offset=0.13, z_lift=-0.20, goal_key="drop_goal")
+    moveBase2 = MoveBase(name="MoveToDropLocation",damping=0.07,tolerance=0.2,weights=[100, 100, 1000, 1000, 1000, 1000],use_baseOr=False)
 
     ###################### EXPLORE SEQUENCE ######################
     # home_explore = MoveToHome("MoveHomeExplore", goals=[np.array([0.17, 0.004, -0.22])])
@@ -91,6 +107,8 @@ if __name__ == "__main__":
     home_intervention = MoveToHome("MoveHomeIntervention", goals=[np.array([0.3272562135696976, -0.002613269784558674, -0.282578729362354])])
     retry_home_intervention = RetryUntilSuccess(home_intervention, name="RetryHomeIntervention")
     retry_moveBack1 = RetryUntilSuccess(moveToBack1)
+    retry_dropArm = RetryUntilSuccess(WaitForDropGoal(dropArm))
+    retry_moveBase_2 = RetryUntilSuccess(child=moveBase2)
 
     root = py_trees.composites.Sequence("Intervention", memory=True)
     root.add_children([
@@ -98,7 +116,7 @@ if __name__ == "__main__":
         aruco,
         moveBase,
         moveArm,
-        # retry_moveBack1
+        retry_moveBack1
     ])
      
     ###################### GATING CONDITIONS ######################

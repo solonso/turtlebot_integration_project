@@ -14,4 +14,8 @@ MoveToArucoObject [label=MoveToArucoObject, shape=ellipse, style=filled, fillcol
 Intervention -> MoveToArucoObject;
 PickObject [label=PickObject, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
 Intervention -> PickObject;
+RetryUntilSuccess [label=RetryUntilSuccess, shape=ellipse, style=filled, fillcolor=ghostwhite, fontsize=9, fontcolor=black];
+Intervention -> RetryUntilSuccess;
+RetreatWithObject [label=RetreatWithObject, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+RetryUntilSuccess -> RetreatWithObject;
 }
